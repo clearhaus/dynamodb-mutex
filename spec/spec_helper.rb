@@ -5,7 +5,7 @@ require 'dynamodb-mutex'
 
 Aws.config.update(
   credentials: Aws::Credentials.new(
-    'your_access_key_id',
+    'youraccesskeyid',
     'your_secret_access_key'
   ),
   endpoint: 'http://localhost:4567'

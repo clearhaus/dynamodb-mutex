@@ -1,15 +1,13 @@
-FROM debian:bullseye-slim
+FROM ruby:3.4-trixie
+
+RUN gem install bundler -v '~> 4.1.0'
 
 WORKDIR /tmp
 COPY . /tmp
 
+# Java is for DynamoDB Local, which the specs download and run.
 RUN apt-get update && \
-    apt-get upgrade -y --no-install-recommends && \
-    apt-get install -y --no-install-recommends \
-        ruby-dev bundler openjdk-17-jre-headless wget tar && \
+    apt-get install -y --no-install-recommends openjdk-21-jre-headless && \
     bundle install && \
-    apt-get --purge remove -y \
-        ruby-dev && \
-    apt-get --purge autoremove -y && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
